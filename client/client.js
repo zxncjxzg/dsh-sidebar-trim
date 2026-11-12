@@ -28,7 +28,7 @@ window.__ModuleLoader__.load({
     const STYLE_KEY = PLUGIN_ID + "/sidebar-trim.css";
     const STORAGE_KEY = PLUGIN_ID + ":mode";
     const DIAG_KEY = PLUGIN_ID + ":diag";
-    const DIAG_VERSION = "0.2.5";
+    const DIAG_VERSION = "0.2.6";
 
     /** `all` = whole nav, `keep-more` = the rows only, `off` = factory sidebar. */
     const MODES = ["all", "keep-more", "off"];

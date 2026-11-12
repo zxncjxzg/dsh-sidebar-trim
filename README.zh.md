@@ -4,6 +4,8 @@
 
 ![侧栏精简——左：默认；右：装插件后](https://raw.githubusercontent.com/zxncjxzg/dsh-sidebar-trim/main/docs/comparison.png)
 
+![侧栏精简（英文界面）——左：默认；右：装插件后](https://raw.githubusercontent.com/zxncjxzg/dsh-sidebar-trim/main/docs/comparison-en.png)
+
 - 展开态省 **≈158px**（4 × 36px 行高 + 行距 + 列表下边距）
 - 窄栏 / 手机抽屉态省 **≈192px**（行距更大）
 

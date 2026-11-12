@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.6
+
+- Ships an English UI screenshot next to the Chinese one, and declares both in `screenshots.json` (1–8 paths, relative to the repository root) so the market detail page shows them instead of scraping the README.
+- Declares `engines.dsh` (`>=0.2.1-rc.5`). Compatibility in the market is read from `engines.dsh` or `dsh.engines.dsh` only — without it a plugin shows as "host requirement unknown" rather than compatible.
+- Adds `bugs.url`, so the npm page links the issue tracker.
+
 ## 0.2.5
 
 - The mode is stored in a cookie instead of `localStorage`, so it survives a restart: the harness picks a new port on every launch and `localStorage` is scoped by origin (scheme + host + port). Cookies ignore the port. A value written by 0.2.4 or earlier is adopted on first load.
