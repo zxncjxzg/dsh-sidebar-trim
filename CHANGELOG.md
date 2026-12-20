@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7
+
+- Adds the Settings → Sidebar screenshot to the Three modes section of both READMEs.
+
 ## 0.2.6
 
 - Ships an English UI screenshot next to the Chinese one, and declares both in `screenshots.json` (1–8 paths, relative to the repository root) so the market detail page shows them instead of scraping the README.

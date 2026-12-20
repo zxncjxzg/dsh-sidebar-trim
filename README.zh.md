@@ -23,6 +23,8 @@
 
 **设置 → 侧栏** 里随时换，选中那一刻侧栏就变，不用刷新、不用重装：
 
+![侧栏精简设置页——全部隐藏、保留「更多」、不隐藏三档模式](https://raw.githubusercontent.com/zxncjxzg/dsh-sidebar-trim/main/docs/settings.png)
+
 | 模式 | 效果 |
 |---|---|
 | 全部隐藏（默认） | 插件 / 插件市场 / 自动化任务 / 更多 一起收起 |

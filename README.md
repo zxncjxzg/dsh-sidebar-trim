@@ -23,6 +23,8 @@ Search `dsh-sidebar-trim` in the DSH plugin market, or install this directory as
 
 Pick one in **Settings → Sidebar**; the sidebar changes as you pick — no reload, no reinstall.
 
+![Sidebar Trim settings (Chinese UI) — the three modes: Hide all, Keep More, Hide nothing](https://raw.githubusercontent.com/zxncjxzg/dsh-sidebar-trim/main/docs/settings.png)
+
 | Mode | Effect |
 |---|---|
 | Hide all (default) | Plugins / Market / Schedules / More all collapse |
