@@ -28,10 +28,13 @@ window.__ModuleLoader__.load({
     const STYLE_KEY = PLUGIN_ID + "/sidebar-trim.css";
     const STORAGE_KEY = PLUGIN_ID + ":mode";
     const DIAG_KEY = PLUGIN_ID + ":diag";
-    const DIAG_VERSION = "0.2.8";
+    const DIAG_VERSION = "0.3.0";
 
-    /** `all` = whole nav, `keep-more` = the rows only, `off` = factory sidebar. */
-    const MODES = ["all", "keep-more", "off"];
+    /**
+     * `all` = whole nav, `keep-more` = the rows only, `off` = factory sidebar.
+     * `keep-*` leaves only that one nav button visible.
+     */
+    const MODES = ["all", "keep-more", "keep-plugins", "keep-market", "keep-schedules", "off"];
     const DEFAULT_MODE = "all";
 
     const DICTS = {
@@ -43,6 +46,12 @@ window.__ModuleLoader__.load({
         methodAllDetail: "插件、插件市场、自动化任务、更多一起收起，省下约 158px。",
         methodKeep: "保留「更多」",
         methodKeepDetail: "只收三行面板入口，留下「更多」按钮打开被收起的面板。",
+        methodKeepPlugins: "保留「插件」",
+        methodKeepPluginsDetail: "只留插件入口，其余导航一起收起。",
+        methodKeepMarket: "保留「插件市场」",
+        methodKeepMarketDetail: "只留插件市场入口，其余导航一起收起。",
+        methodKeepSchedules: "保留「自动化任务」",
+        methodKeepSchedulesDetail: "只留自动化任务入口，其余导航一起收起。",
         methodOff: "不隐藏",
         methodOffDetail: "恢复出厂侧栏，用来临时对照。",
         reset: "恢复默认",
@@ -54,9 +63,15 @@ window.__ModuleLoader__.load({
         title: "Sidebar Trim",
         intro: "Collapse the sidebar's global navigation and give the height back to the session list. Applies the moment you pick.",
         methodAll: "Hide all",
-        methodAllDetail: "Plugins, Market, Schedules and More all collapse — about 158px back.",
+        methodAllDetail: "Plugins, Plugin Market, Automation tasks and More all collapse — about 158px back.",
         methodKeep: "Keep \u201cMore\u201d",
         methodKeepDetail: "Hide the three panel rows and keep the More button to reach them.",
+        methodKeepPlugins: "Keep \u201cPlugins\u201d",
+        methodKeepPluginsDetail: "Only the Plugins row stays; the rest of the navigation collapses.",
+        methodKeepMarket: "Keep \u201cPlugin Market\u201d",
+        methodKeepMarketDetail: "Only the Plugin Market row stays; the rest of the navigation collapses.",
+        methodKeepSchedules: "Keep \u201cAutomation tasks\u201d",
+        methodKeepSchedulesDetail: "Only the Automation tasks row stays; the rest of the navigation collapses.",
         methodOff: "Hide nothing",
         methodOffDetail: "Restore the factory sidebar, for a side-by-side look.",
         reset: "Use default",
@@ -68,6 +83,9 @@ window.__ModuleLoader__.load({
     const OPTION_KEYS = {
       all: { title: "methodAll", detail: "methodAllDetail" },
       "keep-more": { title: "methodKeep", detail: "methodKeepDetail" },
+      "keep-plugins": { title: "methodKeepPlugins", detail: "methodKeepPluginsDetail" },
+      "keep-market": { title: "methodKeepMarket", detail: "methodKeepMarketDetail" },
+      "keep-schedules": { title: "methodKeepSchedules", detail: "methodKeepSchedulesDetail" },
       off: { title: "methodOff", detail: "methodOffDetail" },
     };
 
@@ -81,6 +99,34 @@ window.__ModuleLoader__.load({
       "}",
       "",
     ].join("\n");
+
+    /**
+     * A panel row has no id in the DOM; its `aria-label` is the localized panel
+     * name from the slot registration. Keep every shipped spelling so a
+     * keep-one mode also works when DSH runs in a UI language other than zh/en.
+     */
+    const KEEP_LABELS = {
+      "keep-plugins": ["插件", "Plugins", "プラグイン", "Complementos", "Плагины", "Plug-ins"],
+      "keep-market": ["插件市场", "Plugin Market", "プラグインマーケット"],
+      "keep-schedules": [
+        "自动化任务",
+        "Automation tasks",
+        "自動化タスク",
+        "Tareas de automatización",
+        "Tâches d'automatisation",
+        "Automatisierungsaufgaben",
+        "Задачи автоматизации",
+        "Tarefas de automação",
+      ],
+    };
+
+    function hideAllBut(labels) {
+      let selector = '[data-slot="sidebar"] nav button';
+      labels.forEach(function addExclusion(label) {
+        selector += ":not([aria-label=" + JSON.stringify(label) + "])";
+      });
+      return selector + " {\n  display: none !important;\n}\n";
+    }
 
     const PAGE_CSS = [
       ".dst-page { display: flex; flex-direction: column; padding-bottom: 24px; }",
@@ -102,7 +148,14 @@ window.__ModuleLoader__.load({
     ].join("\n");
 
     function cssFor(mode) {
-      const rules = mode === "off" ? "" : mode === "keep-more" ? HIDE_ROWS : HIDE_ALL;
+      const rules =
+        mode === "off"
+          ? ""
+          : mode === "all"
+            ? HIDE_ALL
+            : mode === "keep-more"
+              ? HIDE_ROWS
+              : hideAllBut(KEEP_LABELS[mode] ?? []);
       return PAGE_CSS + rules;
     }
 

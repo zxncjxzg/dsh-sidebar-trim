@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Adds three single-row modes: keep Plugins, keep Plugin Market, or keep Automation tasks — everything else, including More, collapses.
+- Matches the sidebar's localized panel labels across DSH UI languages so each keep-one mode leaves exactly that row visible.
+- Refreshes both settings screenshots for the six-mode page and uses the UI's own "Plugin Market" / "Automation tasks" names.
+
 ## 0.2.8
 
 - Adds the English UI Settings → Sidebar screenshot to the Three modes section of both READMEs.
