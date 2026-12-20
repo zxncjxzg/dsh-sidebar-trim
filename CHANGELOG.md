@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.8
+
+- Adds the English UI Settings → Sidebar screenshot to the Three modes section of both READMEs.
+
 ## 0.2.7
 
 - Adds the Settings → Sidebar screenshot to the Three modes section of both READMEs.

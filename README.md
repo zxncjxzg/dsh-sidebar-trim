@@ -24,6 +24,7 @@ Search `dsh-sidebar-trim` in the DSH plugin market, or install this directory as
 Pick one in **Settings → Sidebar**; the sidebar changes as you pick — no reload, no reinstall.
 
 ![Sidebar Trim settings (Chinese UI) — the three modes: Hide all, Keep More, Hide nothing](https://raw.githubusercontent.com/zxncjxzg/dsh-sidebar-trim/main/docs/settings.png)
+![Sidebar Trim settings (English UI) — the three modes: Hide all, Keep More, Hide nothing](https://raw.githubusercontent.com/zxncjxzg/dsh-sidebar-trim/main/docs/settings-en.png)
 
 | Mode | Effect |
 |---|---|
